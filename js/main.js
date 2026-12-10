@@ -62,3 +62,13 @@ document.querySelector("#year").textContent=new Date().getFullYear();
 const WHATSAPP_NUMBER="",whatsapp=document.querySelector("#whatsappLink");
 if(WHATSAPP_NUMBER){whatsapp.href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, quiero información sobre los productos de Alpaca Cusco SC.");}
 else{whatsapp.addEventListener("click",e=>{e.preventDefault();showToast("Configura primero el número de WhatsApp en js/main.js.");});}
+
+const orbitStage=document.querySelector(".orbit-stage");
+const orbitToggle=document.querySelector("#orbitToggle");
+if(orbitStage&&orbitToggle){
+ orbitToggle.addEventListener("click",()=>{
+  const paused=orbitStage.classList.toggle("is-paused");
+  orbitToggle.setAttribute("aria-pressed",String(paused));
+  orbitToggle.innerHTML=paused?"<span>▶</span> Reanudar movimiento":"<span>Ⅱ</span> Pausar movimiento";
+ });
+}
